@@ -1,0 +1,28 @@
+/* ===== 全局基础：变量、舞台、场景层 ===== */
+:root {
+  --red: #c8354b;
+  --ink: #17120f;
+  --kraft: #b58c74;
+  --paper: #f8f4ea;
+  --cream: #fbf4ea;
+  --noise: none;
+  --font-brush: "Ma Shan Zheng", "KaiTi", "STKaiti", "Kaiti SC", "楷体", serif;
+  --font-marker: "Permanent Marker", "Caveat", cursive;
+  --font-hand: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive;
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+/* 隐藏页面级滚动条：滚动条出现/消失会让画面横跳，这种体验页不需要它 */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; width: 0; }
+html, body { margin: 0; background: var(--cream); overscroll-behavior: none; }
+body { font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+#track { height: 100vh; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+
+.scene { position: absolute; inset: 0; overflow: hidden; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

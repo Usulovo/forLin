@@ -1,0 +1,9 @@
+/* ===== 第三页：可以滚动的一页，往里加内容就行 ===== */
+.scene-finale { overflow-y: auto; overflow-x: hidden; background: #ece6db; color: #2b2520; }
+.scene-finale::before { content: ""; position: absolute; inset: 0; background-image: var(--noise); background-size: 160px 160px; opacity: .35; pointer-events: none; }
+.finale-inner { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12vh 6vw 14vh; text-align: center; }
+.finale-en { font-family: var(--font-marker); color: var(--red); letter-spacing: .3em; font-size: clamp(13px, 1.8vh, 18px); }
+.finale-title { font-family: var(--font-brush); font-weight: 400; font-size: clamp(44px, 10vh, 96px); margin: .2em 0 .4em; color: #2a1d14; }
+.finale-text { font-size: clamp(15px, 2.2vh, 20px); line-height: 2; color: #5a4d42; max-width: 560px; margin: 0; white-space: pre-line; }
+.finale-photo { display: block; max-width: min(78vw, 380px); width: 100%; height: auto; margin-top: 4vh; border-radius: 10px; box-shadow: 0 12px 30px rgba(60, 45, 32, .25); }
+.finale-note { margin-top: 4vh; font-size: 13px; color: #a0948a; }

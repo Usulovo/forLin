@@ -1,0 +1,63 @@
+/* ===== 拍立得页：点相机吐照片 → 拿出来显影 → 拖贴纸 → 点空白剪下来 ===== */
+.scene-photo {
+  --pw: min(30vw, 38vh);            /* 拍立得宽度 */
+  --st: calc(var(--pw) * 0.3);      /* 贴纸基准尺寸 */
+  background: #ece6db; color: #2b2520; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.scene-photo.can-leave { touch-action: pan-y; }
+.scene-photo::before { content: ""; position: absolute; inset: 0; background-image: var(--noise); background-size: 160px 160px; opacity: .35; pointer-events: none; }
+
+.ph-head { position: absolute; left: 6%; top: 6%; z-index: 5; }
+.ph-title { font-family: var(--font-brush); font-size: clamp(24px, 4.6vh, 44px); line-height: 1.2; }
+.ph-sub { margin-top: .5em; font-size: clamp(14px, 2.2vh, 20px); color: #7b6f63; letter-spacing: .06em; transition: opacity .2s; }
+.ph-sub.is-swap { opacity: 0; }
+
+.ph-bunting { position: absolute; right: 2%; top: 3%; width: min(300px, 44vw); height: auto; z-index: 31; pointer-events: none; transform: rotate(-5deg); }
+.ph-camera { position: absolute; right: 4%; top: 8%; width: min(40vw, 30vh); height: auto; z-index: 30; cursor: pointer; transform: rotate(-3deg);
+  filter: drop-shadow(0 .5em .6em rgba(60,40,20,.28)); transition: transform .15s; }
+.ph-camera:active { transform: rotate(-3deg) scale(.96); }
+.ph-camera.pulse { animation: camPulse 1.6s ease-in-out infinite; }
+@keyframes camPulse { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(-3deg) scale(1.05); } }
+.ph-camera.is-done { cursor: default; }
+.ph-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; }
+.ph-flash.on { animation: flash .5s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 照片最终摆放的位置（JS 读它的位置） */
+.ph-slot { position: absolute; left: 18%; top: 24%; width: var(--pw); aspect-ratio: 1 / 1.11; pointer-events: none; }
+.eject-zone { position: absolute; overflow: hidden; z-index: 20; pointer-events: none; display: none; }
+.polaroid { position: absolute; background: #fff; padding: 4em 4em 15em; box-shadow: 0 .6em 1.4em rgba(60,40,20,.3); cursor: pointer; z-index: 25;
+  transition: left .8s cubic-bezier(.3, .8, .3, 1), top .8s cubic-bezier(.3, .8, .3, 1), width .8s cubic-bezier(.3, .8, .3, 1), transform .4s; }
+.eject-zone .polaroid { left: 0; top: 0; width: 100%; transition: none; cursor: pointer; pointer-events: auto; }
+.polaroid .shot { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: #2d211c; }
+.polaroid .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.polaroid .develop { position: absolute; inset: 0; background: #2d211c; opacity: 1; transition: opacity 1.8s ease-in; }
+.polaroid.is-developing { cursor: default; }
+.polaroid.is-developing .develop { opacity: 0; }
+.polaroid.is-cut { outline: 3px dashed var(--red); outline-offset: 8px; transform: rotate(-2deg) scale(1.04); }
+
+.ph-tray { position: absolute; right: 5%; bottom: 14%; width: calc(var(--st) * 2.6); height: calc(var(--st) * 2.4); border: 2px dashed #cbbca9; border-radius: 18px;
+  z-index: 10; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.ph-tray.show { opacity: 1; }
+.sticker { position: absolute; z-index: 40; cursor: grab; touch-action: none; filter: drop-shadow(0 .2em .25em rgba(60,40,20,.28)); opacity: 0; pointer-events: none; transition: opacity .5s, transform .2s; }
+.ph-tray.show ~ .sticker { opacity: 1; pointer-events: auto; }
+.sticker svg { display: block; width: 100%; height: auto; }
+.st-hat { width: calc(var(--st) * 0.85); }
+.st-glasses { width: calc(var(--st) * 1.3); }
+.sticker.dragging { cursor: grabbing; z-index: 50; transition: opacity .5s; }
+.sticker.placed { transform: rotate(-5deg); }
+.sticker.placed:nth-child(odd) { transform: rotate(6deg); }
+.sticker.dragging.placed { transform: scale(1.12) rotate(0deg); }
+
+.ph-more { position: absolute; left: 0; right: 0; bottom: 3vh; text-align: center; font-size: 14px; letter-spacing: .2em; color: #a08b78; animation: bob 1.6s ease-in-out infinite; }
+
+/* 手机竖屏：照片靠左居中偏上，相机右上，贴纸托盘右下 */
+@media (max-aspect-ratio: 4/5) {
+  .scene-photo { --pw: min(54vw, 30vh); }
+  .ph-slot { left: 6%; top: 31%; }
+  .ph-camera { right: 3%; top: 19%; width: min(42vw, 22vh); }
+  .ph-bunting { top: 16%; right: -1%; width: min(280px, 38vw); }
+  .ph-tray { right: 4%; bottom: 15%; }
+}
+
+@media (prefers-reduced-motion: reduce) { .ph-camera.pulse, .ph-more { animation: none; } }

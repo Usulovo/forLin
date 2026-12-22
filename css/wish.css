@@ -1,0 +1,76 @@
+/* ===== 第二页：许愿 → 闭眼 → 吹蜡烛 ===== */
+.scene-wish { background: #ece6db; color: #2b2520; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.scene-wish.can-leave { touch-action: pan-y; cursor: default; }
+.scene-wish::before { content: ""; position: absolute; inset: 0; background-image: var(--noise); background-size: 160px 160px; opacity: .35; pointer-events: none; }
+
+.bunting2 { position: absolute; top: 1.5vh; left: 37%; transform: translateX(-50%); width: min(440px, 34vw); height: auto; pointer-events: none; }
+
+.wish { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6vw; padding: 6vh 5vw 4vh; }
+.wish-left { position: relative; width: min(43vh, 40vw); }
+.wish-hb { position: absolute; left: 20%; top: -1%; z-index: 3; font-family: var(--font-marker); font-size: clamp(18px, 4.2vh, 40px); line-height: 1.05; transform: rotate(-5deg); }
+.wish-fig { position: relative; width: 100%; aspect-ratio: 420 / 760; }
+
+.wish-num { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.num-text { font-family: var(--font-brush); font-size: 600px; fill: #86aadb; letter-spacing: -.02em; }
+.wish-face { position: absolute; left: 46%; top: 52%; width: 37%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 .5em #fff, 0 .9em 1.8em rgba(60,40,20,.25); z-index: 2; }
+.wish-hat { position: absolute; left: 27%; top: 12%; width: 30%; transform: rotate(-4deg); z-index: 3; filter: drop-shadow(.1em .3em .2em rgba(60,40,20,.25)); }
+.wish-cake { position: absolute; left: 50%; bottom: -1%; width: 82%; transform: translateX(-50%); z-index: 4; filter: drop-shadow(0 .4em .5em rgba(60,40,20,.22)); cursor: pointer; }
+
+.wish-txt { width: max-content; transition: opacity .22s, transform .22s; }
+.wish-txt.is-swap { opacity: 0; transform: translateY(6px); }
+.wish-title { font-family: var(--font-brush); font-size: clamp(26px, min(5.2vh, 3.4vw), 50px); line-height: 1.25; white-space: nowrap; }
+.wish-sub { margin-top: .7em; font-size: clamp(14px, 2.2vh, 20px); color: #8a7d70; letter-spacing: .12em; }
+.wish-hint { margin-top: 1.4em; font-size: clamp(12px, 1.9vh, 16px); color: #a0948a; letter-spacing: .08em; min-height: 1.5em; }
+.wish-hint:empty { margin-top: 0; }
+.confetti { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+
+/* 右下角“给寿星拍一张” */
+.wish-btn { position: absolute; right: 5vw; bottom: 5vh; bottom: calc(100vh - 100svh + 4vh); z-index: 45; padding: .5em 1.1em .55em; border: 0; border-radius: 8px;
+  background: #fff; color: #2b2520; font-family: var(--font-brush); font-size: clamp(18px, 2.9vh, 28px); letter-spacing: .08em; box-shadow: 0 .35em 1em rgba(60,40,20,.22);
+  transform: rotate(-4deg); cursor: pointer; animation: btnPulse 1.6s ease-in-out infinite; }
+.wish-btn:active { transform: rotate(-4deg) scale(.95); animation: none; }
+@keyframes btnPulse { 0%, 100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
+
+/* 蜡烛 */
+.candle .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .25s, transform .25s; }
+.candle.lit .flame { opacity: 1; animation: flicker .7s ease-in-out infinite alternate; }
+.candle.out .flame { opacity: 0; transform: scale(.2) translateY(4px); animation: none; }
+.candle .smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.candle.out .smoke { animation: smoke 1.6s ease-out forwards; }
+@keyframes flicker { from { transform: skewX(var(--lean, 0deg)) scale(1, 1) rotate(-2deg); } to { transform: skewX(var(--lean, 0deg)) scale(.94, 1.08) rotate(3deg); } }
+.wish-cake.blowing { --lean: -24deg; }
+@keyframes smoke { 0% { opacity: .75; transform: translateY(0) scaleX(1); } 100% { opacity: 0; transform: translateY(-26px) scaleX(1.6); } }
+
+/* 眼皮：两片深棕色大椭圆从上下合拢，中间只留两侧一条缝 */
+.lids { position: absolute; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+.lid { position: absolute; left: -12.5vw; width: 125vw; height: 160vh; background: #22140d; transition: transform .9s cubic-bezier(.65, 0, .25, 1); will-change: transform; }
+.lid-top { bottom: 45.6vh; border-radius: 0 0 50% 50% / 0 0 28.35vh 28.35vh; transform: translateY(-102%); }
+.lid-bottom { top: 45.6vh; border-radius: 50% 50% 0 0 / 28.35vh 28.35vh 0 0; transform: translateY(102%); }
+.lids.is-closing .lid, .lids.is-closed .lid { transform: translateY(0); }
+.lid-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(150, 85, 45, .3), rgba(0,0,0,0) 70%); opacity: 0; transition: opacity .9s; }
+.lids.is-closing .lid-glow, .lids.is-closed .lid-glow { opacity: 1; }
+.lids-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--font-brush);
+  font-size: clamp(30px, 5vh, 48px); color: #eadfce; letter-spacing: .12em; opacity: 0; transition: opacity .5s; }
+.lids.is-closed .lids-text { opacity: 1; }
+.lids-text i { display: inline-block; width: .22em; height: .22em; margin-left: .22em; border-radius: 50%; background: currentColor; vertical-align: .12em; opacity: 0; animation: dot 1.5s infinite; }
+.lids-text i:nth-child(2) { animation-delay: .5s; }
+.lids-text i:nth-child(3) { animation-delay: 1s; }
+@keyframes dot { 0%, 30% { opacity: 0; } 40%, 100% { opacity: 1; } }
+
+/* 窄屏 / 竖屏：上下排列 */
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .bunting2 { left: 50%; width: min(420px, 84vw); top: 1vh; }
+  .wish { flex-direction: column; gap: 1vh; padding: 7vh 4vw 6vh; }
+  .wish-left { width: min(70vw, 43vh); }
+  .wish-hb { font-size: clamp(18px, 3.8vh, 30px); left: 16%; }
+  .wish-txt { width: auto; max-width: 86vw; text-align: center; }
+  .wish-title { font-size: clamp(24px, min(4.4vh, 6.4vw), 40px); white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle .flame, .lids-text i { animation: none !important; }
+  .wish-btn { animation: none; }
+  .candle.lit .flame { opacity: 1; }
+  .lid, .lid-glow, .lids-text { transition-duration: .2s; }
+}

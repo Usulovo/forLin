@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Gift For You</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/gift.css">
+<link rel="stylesheet" href="css/wish.css">
+<link rel="stylesheet" href="css/photo.css">
+<link rel="stylesheet" href="css/finale.css">
+</head>
+<body>
+<!-- 滚动轨道：高度决定“现在能滑多远”，由 js/app.js 控制 -->
+<div id="track"></div>
+
+<!-- 所有场景都叠在这个固定舞台里 -->
+<div id="stage">
+
+  <!-- ===== 第三页（占位，留给你写内容） ===== -->
+  <section class="scene scene-finale" id="scene-finale" hidden>
+    <div class="finale-inner">
+      <svg class="bunting2" viewBox="0 0 560 70" aria-hidden="true"><use href="#flags"/></svg>
+      <div class="finale-en">HAPPY BIRTHDAY</div>
+      <h1 class="finale-title">生日快乐，<span data-to></span></h1>
+      <img class="finale-photo" src="assets/blessing.png" alt="圣日祝福">
+    </div>
+  </section>
+
+  <!-- ===== 拍立得页 ===== -->
+  <section class="scene scene-photo" id="scene-photo" hidden>
+    <div class="ph-head"><div class="ph-title"></div><div class="ph-sub"></div></div>
+    <svg class="ph-bunting" viewBox="0 0 560 70" aria-hidden="true"><use href="#flags"/></svg>
+    <svg class="ph-camera pulse" viewBox="0 0 200 170" aria-hidden="true">
+      <rect x="8" y="18" width="184" height="46" rx="12" fill="#5c554d"/>
+      <rect x="8" y="56" width="184" height="6" fill="#3b3631"/>
+      <rect x="8" y="30" width="184" height="124" rx="16" fill="#4b4640"/>
+      <rect x="18" y="24" width="58" height="16" rx="3" fill="#f1ece4"/>
+      <text x="47" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#2b2520">Polaroid</text>
+      <g><rect x="146" y="64" width="5" height="38" fill="#d63a2f"/><rect x="152" y="64" width="5" height="38" fill="#e8892b"/><rect x="158" y="64" width="5" height="38" fill="#f0c62e"/><rect x="164" y="64" width="5" height="38" fill="#4e9a4a"/><rect x="170" y="64" width="5" height="38" fill="#2f6fb5"/></g>
+      <text x="18" y="78" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#ece6dc">OneStep</text>
+      <rect x="22" y="86" width="18" height="14" rx="2" fill="#1c1816"/>
+      <rect x="126" y="64" width="40" height="28" rx="4" fill="#e9e3d9"/><rect x="131" y="68" width="30" height="20" rx="3" fill="#fdfbf6"/>
+      <circle cx="86" cy="110" r="30" fill="#2a2521"/><circle cx="86" cy="110" r="22" fill="#16120f"/><circle cx="78" cy="102" r="6" fill="#6f665c" opacity=".6"/>
+      <circle cx="172" cy="138" r="9" fill="#d6453f"/>
+      <rect x="30" y="150" width="140" height="7" rx="3" fill="#1c1816"/>
+    </svg>
+    <div class="ph-slot"></div>
+    <div class="eject-zone"></div>
+    <div class="ph-tray"></div>
+    <div class="sticker st-hat"><svg viewBox="0 0 100 125" aria-hidden="true"><path d="M50 12 L92 112 Q50 126 8 112 Z" fill="#2f8fd6"/><g fill="#fff" opacity=".45"><path d="M22 66 L78 36 L84 50 L28 80 Z"/><path d="M14 90 L86 58 L92 72 L20 104 Z"/></g><path d="M50 12 L92 112 Q50 126 8 112 Z" fill="none" stroke="#1f6fb0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="12" r="11" fill="#8fd0f5" stroke="#1f6fb0" stroke-width="2.5"/></svg></div>
+    <div class="sticker st-hat"><svg viewBox="0 0 100 125" aria-hidden="true"><path d="M50 12 L92 112 Q50 126 8 112 Z" fill="#9ad62b"/><g fill="#2b7a1e"><circle cx="50" cy="40" r="4"/><circle cx="36" cy="62" r="4"/><circle cx="62" cy="64" r="4"/><circle cx="26" cy="88" r="4"/><circle cx="50" cy="92" r="4"/><circle cx="74" cy="90" r="4"/><circle cx="38" cy="108" r="4"/><circle cx="64" cy="108" r="4"/></g><path d="M50 12 L92 112 Q50 126 8 112 Z" fill="none" stroke="#4f9a1c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="12" r="11" fill="#1fb9a8" stroke="#128779" stroke-width="2.5"/></svg></div>
+    <div class="sticker st-glasses"><svg viewBox="0 0 160 60" aria-hidden="true"><g fill="#8a5cf0" fill-opacity=".55" stroke="#7a3fe0" stroke-width="5" stroke-linejoin="round"><rect x="8" y="14" width="62" height="40" rx="14"/><rect x="90" y="14" width="62" height="40" rx="14"/></g><path d="M70 24 Q80 14 90 24 M8 26 L1 12 M152 26 L159 12" fill="none" stroke="#7a3fe0" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <div class="sticker st-glasses"><svg viewBox="0 0 160 64" shape-rendering="crispEdges" aria-hidden="true"><g fill="#111"><rect x="8" y="24" width="64" height="28"/><rect x="88" y="24" width="64" height="28"/><rect x="72" y="24" width="16" height="8"/><rect x="0" y="16" width="160" height="8"/></g><g fill="#fff"><rect x="16" y="24" width="8" height="8"/><rect x="96" y="24" width="8" height="8"/><rect x="0" y="8" width="24" height="8"/><rect x="136" y="8" width="24" height="8"/></g></svg></div>
+    <div class="ph-more" hidden>往下翻 ↓</div>
+    <div class="ph-flash"></div>
+  </section>
+
+  <!-- ===== 第二页：许愿 → 闭眼 → 睁眼 → 吹蜡烛 ===== -->
+  <section class="scene scene-wish" id="scene-wish" hidden>
+    <svg class="bunting2" viewBox="0 0 560 70" aria-hidden="true"><use href="#flags"/></svg>
+    <div class="wish">
+      <div class="wish-left">
+        <div class="wish-hb">Happy<br>Birthday</div>
+        <div class="wish-fig">
+          <svg class="wish-num" viewBox="0 0 420 760" aria-hidden="true">
+            <defs>
+              <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <g filter="url(#crayon)">
+              <!-- 数字横向拉宽，模仿蜡笔字的宽扁样子 -->
+              <g transform="scale(1.35 1)">
+                <text class="num-text" x="140" y="552" text-anchor="middle" paint-order="stroke" stroke="#4b6ea8" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round" data-age></text>
+              </g>
+            </g>
+            <path d="M392 104 l6 18 l19 1 l-15 12 l5 19 l-15 -11 l-16 10 l5 -18 l-14 -13 l19 -1z" fill="none" stroke="#6d90c8" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+          <svg class="wish-hat" viewBox="0 0 100 190" aria-hidden="true">
+            <defs><clipPath id="hatClip"><path d="M50 12 L94 176 Q50 194 6 176 Z"/></clipPath></defs>
+            <g clip-path="url(#hatClip)">
+              <rect width="100" height="190" fill="#3b70b6"/>
+              <g stroke="#eef3fa" stroke-width="16" fill="none">
+                <path d="M-60 40 L70 -90"/><path d="M-40 74 L90 -56"/><path d="M-20 108 L110 -22"/>
+                <path d="M0 142 L120 22"/><path d="M20 176 L140 56"/><path d="M40 210 L160 90"/><path d="M60 244 L180 124"/>
+              </g>
+            </g>
+            <path d="M50 12 L94 176 Q50 194 6 176 Z" fill="none" stroke="#274b82" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="50" cy="12" r="12" fill="#f2c43c"/>
+            <circle cx="42" cy="8" r="5.5" fill="#f9da70"/><circle cx="58" cy="14" r="5" fill="#dca928"/>
+          </svg>
+          <img class="wish-face" src="assets/face.jpg" alt="">
+          <svg class="wish-cake" viewBox="0 0 300 250" aria-hidden="true">
+            <defs>
+              <radialGradient id="flameG" cx="50%" cy="72%" r="60%">
+                <stop offset="0" stop-color="#fff7cf"/><stop offset=".45" stop-color="#ffc63a"/><stop offset="1" stop-color="#ff7b1c"/>
+              </radialGradient>
+              <radialGradient id="glowG"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+            </defs>
+            <!-- 盘子 -->
+            <ellipse cx="150" cy="228" rx="124" ry="16" fill="#f4efe7" stroke="#d6cdc0" stroke-width="2"/>
+            <ellipse cx="150" cy="224" rx="110" ry="11" fill="#fffdf8"/>
+            <!-- 下层 -->
+            <path d="M50 158 L50 214 Q150 236 250 214 L250 158 Z" fill="#f0dcbd"/>
+            <path d="M50 150 Q150 128 250 150 L250 160 Q243 172 236 160 Q229 150 222 162 Q215 174 208 160 Q201 148 194 160 Q187 172 180 160 Q173 150 166 162 Q159 174 152 160 Q145 148 138 160 Q131 172 124 160 Q117 150 110 162 Q103 174 96 160 Q89 148 82 160 Q75 172 68 160 Q61 150 50 160 Z" fill="#fbf4e6"/>
+            <g fill="#d9434f"><circle cx="72" cy="158" r="6"/><circle cx="228" cy="158" r="6"/><circle cx="150" cy="166" r="6"/><circle cx="110" cy="164" r="5"/><circle cx="190" cy="164" r="5"/></g>
+            <g fill="#6aa06a"><path d="M69 153 l3 -4 l3 4 z"/><path d="M225 153 l3 -4 l3 4 z"/><path d="M147 161 l3 -4 l3 4 z"/></g>
+            <g>
+              <rect x="70" y="182" width="7" height="3" rx="1.5" fill="#4f8de0" transform="rotate(20 73 183)"/>
+              <rect x="96" y="196" width="7" height="3" rx="1.5" fill="#f28cc2" transform="rotate(-30 99 197)"/>
+              <rect x="124" y="184" width="7" height="3" rx="1.5" fill="#6cc28a" transform="rotate(10 127 185)"/>
+              <rect x="152" y="200" width="7" height="3" rx="1.5" fill="#e94f64" transform="rotate(-15 155 201)"/>
+              <rect x="178" y="186" width="7" height="3" rx="1.5" fill="#f4c542" transform="rotate(35 181 187)"/>
+              <rect x="206" y="198" width="7" height="3" rx="1.5" fill="#8e6bd6" transform="rotate(-40 209 199)"/>
+              <rect x="228" y="182" width="7" height="3" rx="1.5" fill="#4f8de0" transform="rotate(25 231 183)"/>
+            </g>
+            <!-- 上层 -->
+            <path d="M86 98 L86 146 Q150 162 214 146 L214 98 Q150 112 86 98 Z" fill="#f2dfc0"/>
+            <ellipse cx="150" cy="98" rx="64" ry="12" fill="#fdf7eb"/>
+            <path d="M86 98 Q92 112 98 100 Q104 90 110 102 Q116 114 122 100 Q128 90 134 102 Q140 114 146 100 Q152 90 158 102 Q164 114 170 100 Q176 90 182 102 Q188 114 194 100 Q200 90 206 102 Q210 110 214 98 Q150 112 86 98 Z" fill="#fdf7eb"/>
+            <g>
+              <rect x="104" y="118" width="7" height="3" rx="1.5" fill="#e94f64" transform="rotate(-25 107 119)"/>
+              <rect x="126" y="128" width="7" height="3" rx="1.5" fill="#4f8de0" transform="rotate(30 129 129)"/>
+              <rect x="150" y="120" width="7" height="3" rx="1.5" fill="#f4c542" transform="rotate(-10 153 121)"/>
+              <rect x="172" y="132" width="7" height="3" rx="1.5" fill="#6cc28a" transform="rotate(40 175 133)"/>
+              <rect x="192" y="122" width="7" height="3" rx="1.5" fill="#f28cc2" transform="rotate(-35 195 123)"/>
+              <rect x="114" y="138" width="7" height="3" rx="1.5" fill="#8e6bd6" transform="rotate(15 117 139)"/>
+            </g>
+            <!-- 蜡烛：lit = 点亮，out = 吹灭 -->
+            <g class="candle" transform="translate(112 0)">
+              <rect x="-3.2" y="64" width="6.4" height="36" rx="2.6" fill="#fff" stroke="#e4dacd" stroke-width=".8"/>
+              <rect x="-3.2" y="70" width="6.4" height="4" fill="#ff8fab"/><rect x="-3.2" y="80" width="6.4" height="4" fill="#ff8fab"/><rect x="-3.2" y="90" width="6.4" height="4" fill="#ff8fab"/>
+              <line x1="0" y1="64" x2="0" y2="58" stroke="#4a4038" stroke-width="1.3" stroke-linecap="round"/>
+              <g transform="translate(0 58)"><path class="smoke" d="M0 0 C-5 -10 5 -16 0 -26 C-5 -34 4 -42 0 -50" fill="none" stroke="#9a8f85" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(0 58)"><g class="flame" style="animation-delay:-.1s"><circle r="18" fill="url(#glowG)"/><path d="M0 -21 C6 -13 7 -5 0 0 C-7 -5 -6 -13 0 -21Z" fill="url(#flameG)"/><path d="M0 -9 C2.5 -6 2.5 -3 0 -1 C-2.5 -3 -2.5 -6 0 -9Z" fill="#fff8d6"/></g></g>
+            </g>
+            <g class="candle" transform="translate(131 0)">
+              <rect x="-3.2" y="60" width="6.4" height="40" rx="2.6" fill="#fff" stroke="#e4dacd" stroke-width=".8"/>
+              <rect x="-3.2" y="66" width="6.4" height="4" fill="#7fb3ff"/><rect x="-3.2" y="76" width="6.4" height="4" fill="#7fb3ff"/><rect x="-3.2" y="86" width="6.4" height="4" fill="#7fb3ff"/>
+              <line x1="0" y1="60" x2="0" y2="54" stroke="#4a4038" stroke-width="1.3" stroke-linecap="round"/>
+              <g transform="translate(0 54)"><path class="smoke" d="M0 0 C-5 -10 5 -16 0 -26 C-5 -34 4 -42 0 -50" fill="none" stroke="#9a8f85" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(0 54)"><g class="flame" style="animation-delay:-.4s"><circle r="18" fill="url(#glowG)"/><path d="M0 -21 C6 -13 7 -5 0 0 C-7 -5 -6 -13 0 -21Z" fill="url(#flameG)"/><path d="M0 -9 C2.5 -6 2.5 -3 0 -1 C-2.5 -3 -2.5 -6 0 -9Z" fill="#fff8d6"/></g></g>
+            </g>
+            <g class="candle" transform="translate(150 0)">
+              <rect x="-3.2" y="57" width="6.4" height="43" rx="2.6" fill="#fff" stroke="#e4dacd" stroke-width=".8"/>
+              <rect x="-3.2" y="63" width="6.4" height="4" fill="#ffd166"/><rect x="-3.2" y="73" width="6.4" height="4" fill="#ffd166"/><rect x="-3.2" y="83" width="6.4" height="4" fill="#ffd166"/><rect x="-3.2" y="93" width="6.4" height="4" fill="#ffd166"/>
+              <line x1="0" y1="57" x2="0" y2="51" stroke="#4a4038" stroke-width="1.3" stroke-linecap="round"/>
+              <g transform="translate(0 51)"><path class="smoke" d="M0 0 C-5 -10 5 -16 0 -26 C-5 -34 4 -42 0 -50" fill="none" stroke="#9a8f85" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(0 51)"><g class="flame" style="animation-delay:-.7s"><circle r="18" fill="url(#glowG)"/><path d="M0 -21 C6 -13 7 -5 0 0 C-7 -5 -6 -13 0 -21Z" fill="url(#flameG)"/><path d="M0 -9 C2.5 -6 2.5 -3 0 -1 C-2.5 -3 -2.5 -6 0 -9Z" fill="#fff8d6"/></g></g>
+            </g>
+            <g class="candle" transform="translate(169 0)">
+              <rect x="-3.2" y="61" width="6.4" height="39" rx="2.6" fill="#fff" stroke="#e4dacd" stroke-width=".8"/>
+              <rect x="-3.2" y="67" width="6.4" height="4" fill="#7fb3ff"/><rect x="-3.2" y="77" width="6.4" height="4" fill="#7fb3ff"/><rect x="-3.2" y="87" width="6.4" height="4" fill="#7fb3ff"/>
+              <line x1="0" y1="61" x2="0" y2="55" stroke="#4a4038" stroke-width="1.3" stroke-linecap="round"/>
+              <g transform="translate(0 55)"><path class="smoke" d="M0 0 C-5 -10 5 -16 0 -26 C-5 -34 4 -42 0 -50" fill="none" stroke="#9a8f85" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(0 55)"><g class="flame" style="animation-delay:-.25s"><circle r="18" fill="url(#glowG)"/><path d="M0 -21 C6 -13 7 -5 0 0 C-7 -5 -6 -13 0 -21Z" fill="url(#flameG)"/><path d="M0 -9 C2.5 -6 2.5 -3 0 -1 C-2.5 -3 -2.5 -6 0 -9Z" fill="#fff8d6"/></g></g>
+            </g>
+            <g class="candle" transform="translate(188 0)">
+              <rect x="-3.2" y="66" width="6.4" height="34" rx="2.6" fill="#fff" stroke="#e4dacd" stroke-width=".8"/>
+              <rect x="-3.2" y="72" width="6.4" height="4" fill="#ff8fab"/><rect x="-3.2" y="82" width="6.4" height="4" fill="#ff8fab"/><rect x="-3.2" y="92" width="6.4" height="4" fill="#ff8fab"/>
+              <line x1="0" y1="66" x2="0" y2="60" stroke="#4a4038" stroke-width="1.3" stroke-linecap="round"/>
+              <g transform="translate(0 60)"><path class="smoke" d="M0 0 C-5 -10 5 -16 0 -26 C-5 -34 4 -42 0 -50" fill="none" stroke="#9a8f85" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(0 60)"><g class="flame" style="animation-delay:-.55s"><circle r="18" fill="url(#glowG)"/><path d="M0 -21 C6 -13 7 -5 0 0 C-7 -5 -6 -13 0 -21Z" fill="url(#flameG)"/><path d="M0 -9 C2.5 -6 2.5 -3 0 -1 C-2.5 -3 -2.5 -6 0 -9Z" fill="#fff8d6"/></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wish-txt">
+        <div class="wish-title"></div>
+        <div class="wish-sub"></div>
+        <div class="wish-hint"></div>
+      </div>
+    </div>
+    <button class="wish-btn" type="button" hidden></button>
+    <canvas class="confetti"></canvas>
+    <div class="lids" aria-hidden="true">
+      <div class="lid lid-top"></div>
+      <div class="lid lid-bottom"></div>
+      <div class="lid-glow"></div>
+      <div class="lids-text"><span></span><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- ===== 第一页：礼物标签，下滑撕开 ===== -->
+  <section class="scene scene-gift" id="scene-gift" hidden>
+    <div class="sheet-static" id="gift-static">
+      <div class="sheet">
+        <div class="kraft"></div>
+        <svg class="bunting" viewBox="0 0 250 36">
+          <path d="M0 7 Q125 13 250 15" fill="none" stroke="#5b3a2b" stroke-width="1.4"/>
+          <polygon points="0,7 22,7.7 11,33" fill="#d74156"/>
+          <g fill="#f4ecdc">
+            <polygon points="28,7.6 46,8.1 37,28.6"/><polygon points="50,8.2 68,8.8 59,29.2"/>
+            <polygon points="72,9 90,9.6 81,30"/><polygon points="94,9.8 112,10.4 103,30.8"/>
+            <polygon points="116,10.7 134,11.2 125,31.7"/><polygon points="138,11.6 156,12.1 147,32.6"/>
+            <polygon points="160,12.4 178,12.9 169,33.4"/><polygon points="182,13.2 200,13.7 191,34.2"/>
+            <polygon points="204,13.9 222,14.3 213,34.9"/><polygon points="226,14.5 244,14.8 235,35.5"/>
+          </g>
+        </svg>
+        <div class="paper-wrap">
+          <div class="paper-shadow"></div>
+          <div class="paper">
+            <div class="perf perf-top"></div>
+            <div class="row row-to"><span class="lbl">To:</span><span class="name" data-to></span></div>
+            <div class="row row-from"><span class="lbl">From:</span><span class="name" data-from></span></div>
+            <div class="hbd"><div class="hbd-main" data-hbd></div><div class="hbd-sub" data-hbdsub></div></div>
+            <div class="title-en">A GIFT<br>FOR YOU</div>
+            <div class="title-cn">
+              <span class="line">想送你</span>
+              <span class="line"><b class="one">1</b>份礼物</span>
+            </div>
+            <div class="perf perf-tear"></div>
+            <div class="receipt">
+              <div class="rc-labels"><span data-lbl1></span><span data-lbl2></span></div>
+              <div class="rc-date"><span data-date></span><span class="dash">-</span><span>∞</span></div>
+              <div class="rc-hr"></div>
+              <div class="rc-row"><span class="lbl">制作人</span><span class="val" data-maker></span></div>
+              <div class="rc-note" data-note></div>
+            </div>
+          </div>
+          <svg class="twine" viewBox="-95 -67 570 694">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="#000" stroke-opacity=".07" stroke-width="10" transform="translate(3 4)"><use href="#twL"/><use href="#twR"/><use href="#twT1"/><use href="#twT2"/><use href="#twT3"/></g>
+              <g stroke="#000" stroke-opacity=".12" stroke-width="7" transform="translate(1.5 2.5)"><use href="#twL"/><use href="#twR"/><use href="#twT1"/><use href="#twT2"/><use href="#twT3"/></g>
+              <g stroke="#8c2236" stroke-width="7"><use href="#twL"/><use href="#twR"/><use href="#twT1"/><use href="#twT2"/><use href="#twT3"/></g>
+              <g stroke="#c93b52" stroke-width="5.4"><use href="#twL"/><use href="#twR"/><use href="#twT1"/><use href="#twT2"/><use href="#twT3"/></g>
+              <g stroke="#fff" stroke-width="2.6" stroke-dasharray="3 5" stroke-linecap="butt"><use href="#twL"/><use href="#twR"/><use href="#twT1"/><use href="#twT2"/><use href="#twT3"/></g>
+            </g>
+            <ellipse cx="222" cy="140" rx="16" ry="12" transform="rotate(20 222 140)" fill="#c93b52" stroke="#8c2236" stroke-width="1.6"/>
+            <path d="M210 136 Q222 128 236 134" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+          </svg>
+          <svg class="stamp" viewBox="0 0 100 100">
+            <g fill="none" stroke="#c8374b" stroke-width="2.6"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="33" stroke-width="1.3"/></g>
+            <g fill="#c8374b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" text-anchor="middle">
+              <text x="50" y="15.5" transform="rotate(-64 50 50)">H</text><text x="50" y="15.5" transform="rotate(-54.2 50 50)">A</text>
+              <text x="50" y="15.5" transform="rotate(-44.3 50 50)">P</text><text x="50" y="15.5" transform="rotate(-34.5 50 50)">P</text>
+              <text x="50" y="15.5" transform="rotate(-24.6 50 50)">Y</text><text x="50" y="15.5" transform="rotate(-4.9 50 50)">B</text>
+              <text x="50" y="15.5" transform="rotate(4.9 50 50)">I</text><text x="50" y="15.5" transform="rotate(14.8 50 50)">R</text>
+              <text x="50" y="15.5" transform="rotate(24.6 50 50)">T</text><text x="50" y="15.5" transform="rotate(34.5 50 50)">H</text>
+              <text x="50" y="15.5" transform="rotate(44.3 50 50)">D</text><text x="50" y="15.5" transform="rotate(54.2 50 50)">A</text>
+              <text x="50" y="15.5" transform="rotate(64 50 50)">Y</text>
+            </g>
+            <text x="50" y="56.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" fill="#c8374b" letter-spacing="1" data-stampyear></text>
+            <circle cx="12" cy="50" r="1.6" fill="#c8374b"/><circle cx="88" cy="50" r="1.6" fill="#c8374b"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="strips strips-top"></div>
+    <div class="strips strips-bottom"></div>
+    <div class="hint"></div>
+  </section>
+</div>
+
+<!-- 公共 SVG 定义（彩旗、棉线），场景里用 <use> 引用 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="flags">
+    <path d="M0 6 Q280 60 560 6" fill="none" stroke="#8a7a68" stroke-width="2"/>
+    <polygon points="4,6 46,14 25,52" fill="#d9484f"/><polygon points="54,15 96,22 75,60" fill="#3f6fb5"/>
+    <polygon points="104,22 146,28 125,66" fill="#e9b949"/><polygon points="154,28 196,33 175,70" fill="#6aa06a"/>
+    <polygon points="204,33 246,36 225,73" fill="#e58aa0"/><polygon points="254,36 296,38 275,75" fill="#d9484f"/>
+    <polygon points="304,38 346,37 325,74" fill="#3f6fb5"/><polygon points="354,37 396,34 375,71" fill="#e9b949"/>
+    <polygon points="404,34 446,29 425,66" fill="#6aa06a"/><polygon points="454,29 496,23 475,60" fill="#e58aa0"/>
+    <polygon points="504,23 546,16 525,53" fill="#d9484f"/>
+  </g>
+  <path id="twL" d="M222 140 C200 98 176 36 126 40 C88 44 100 112 158 136 C186 148 210 148 222 140 Z"/>
+  <path id="twR" d="M222 140 C238 96 298 48 366 66 C412 78 398 128 322 142 C282 148 240 148 222 140 Z"/>
+  <path id="twT1" d="M214 146 C170 158 110 172 55 184 C15 192 -20 194 -50 196"/>
+  <path id="twT2" d="M226 148 C238 210 256 310 268 410 C278 490 290 570 296 655"/>
+  <path id="twT3" d="M230 146 C262 190 322 262 366 352 C400 424 430 520 452 628"/>
+</defs></svg>
+
+<script src="js/config.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/tear.js"></script>
+<script src="js/scenes/gift.js"></script>
+<script src="js/scenes/wish.js"></script>
+<script src="js/scenes/photo.js"></script>
+<script src="js/scenes/finale.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
